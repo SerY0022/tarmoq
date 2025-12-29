@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<title>RJ45 Kabelini Yasash — 568B</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+  color: white;
+}
+
+header {
+  text-align: center;
+  padding: 40px 20px;
+  animation: slideDown 1s ease;
+}
+
+.container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 25px;
+  padding: 40px;
+}
+
+.card {
+  background: rgba(255,255,255,0.12);
+  border-radius: 15px;
+  overflow: hidden;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+  transition: 0.4s;
+  animation: fadeUp 1.2s ease;
+}
+
+.card:hover {
+  transform: scale(1.05);
+}
+
+.card img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  cursor: pointer;
+}
+
+.card .content {
+  padding: 15px;
+}
+
+h3 {
+  margin-top: 0;
+  color: #ffd369;
+}
+
+ul {
+  padding-left: 18px;
+}
+
+.info {
+  max-width: 900px;
+  margin: auto;
+  padding: 30px;
+  background: rgba(255,255,255,0.1);
+  border-radius: 15px;
+  animation: fadeUp 1.4s ease;
+}
+
+.info h2 {
+  color: #ffd369;
+}
+
+footer {
+  text-align: center;
+  padding: 20px;
+  opacity: 0.7;
+}
+
+/* Modal */
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 10;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.9);
+}
+
+.modal img {
+  display: block;
+  max-width: 90%;
+  max-height: 90%;
+  margin: auto;
+  margin-top: 5%;
+}
+
+.modal span {
+  position: absolute;
+  top: 20px;
+  right: 35px;
+  font-size: 40px;
+  cursor: pointer;
+  color: white;
+}
+
+/* ANIMATSIYA */
+.footer-anim {
+  display: inline-block;
+  animation: slideFooter 3s ease-in-out infinite;
+  color: #ffd369;
+  font-weight: bold;
+}
+
+
+/* vide */
+/* Video bo‘lim */
+.video-section {
+  max-width: 900px;
+  margin: 50px auto;
+  padding: 30px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 20px;
+  text-align: center;
+  animation: fadeUp 1.5s ease;
+  box-shadow: 0 15px 40px rgba(0,0,0,0.4);
+}
+
+.video-section h2 {
+  color: #ffd369;
+  margin-bottom: 20px;
+  font-size: 26px;
+}
+
+/* Video oynatuvchi */
+.video-section video {
+  width: 100%;
+  max-height: 500px;
+  border-radius: 15px;
+  outline: none;
+  background: black;
+}
+
+/* Hover effekt (ixtiyoriy) */
+.video-section video:hover {
+  box-shadow: 0 0 20px rgba(255, 211, 105, 0.6);
+  transition: 0.3s;
+}
+
+/* Animatsiya */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+
+
+@keyframes slideFooter {
+  0%   { transform: translateX(-30px); opacity: 0.3; }
+  50%  { transform: translateX(0); opacity: 1; }
+  100% { transform: translateX(30px); opacity: 0.3; }
+}
+
+
+/* Animatsiyalar */
+@keyframes fadeUp {
+  from {opacity: 0; transform: translateY(40px);}
+  to {opacity: 1; transform: translateY(0);}
+}
+
+@keyframes slideDown {
+  from {opacity: 0; transform: translateY(-40px);}
+  to {opacity: 1; transform: translateY(0);}
+}
+
+.color-center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 60px auto;
+  animation: fadeUp 1.5s ease;
+}
+
+.color-center h2 {
+  color: #ffd369;
+  margin-bottom: 20px;
+}
+
+/* Animatsion ramka */
+.color-box {
+  position: relative;
+  padding: 30px 50px;
+  border-radius: 20px;
+  background: rgba(0,0,0,0.3);
+  font-size: 18px;
+}
+
+/* Harakatlanuvchi chegara */
+.color-box::before {
+  content: "";
+  position: absolute;
+  inset: -3px;
+  border-radius: 22px;
+  background: linear-gradient(
+    90deg,
+    #ff9800,
+    #4caf50,
+    #2196f3,
+    #795548,
+    #ff9800
+  );
+  animation: borderMove 5s linear infinite;
+  z-index: -1;
+}
+
+@keyframes borderMove {
+  0% { filter: hue-rotate(0deg); }
+  100% { filter: hue-rotate(360deg); }
+}
+
+/* Rang belgilar */
+.color-box ol {
+  margin: 0;
+  padding-left: 20px;
+}
+
+.color-box li {
+  margin: 10px 0;
+}
+
+.c {
+  display: inline-block;
+  width: 18px;
+  height: 18px;
+  margin-right: 10px;
+  border-radius: 4px;
+}
+
+.orange { background: linear-gradient(45deg, #fff, #ff9800); }
+.orange-full { background: #ff9800; }
+.green { background: linear-gradient(45deg, #fff, #4caf50); }
+.green-full { background: #4caf50; }
+.blue { background: #2196f3; }
+.blue-light { background: linear-gradient(45deg, #fff, #2196f3); }
+.brown { background: linear-gradient(45deg, #fff, #795548); }
+.brown-full { background: #795548; }
+
+
+.home-btn {
+  position: fixed;
+  bottom: 25px;
+  left: 25px;
+  padding: 14px 22px;
+  background: linear-gradient(45deg, #ffd369, #ff9800);
+  color: #000;
+  font-weight: bold;
+  border-radius: 50px;
+  text-decoration: none;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+  animation: pulse 2s infinite;
+  z-index: 100;
+  transition: 0.3s;
+}
+
+.home-btn:hover {
+  transform: scale(1.1);
+  box-shadow: 0 15px 35px rgba(0,0,0,0.6);
+}
+
+@keyframes pulse {
+  0%   { transform: scale(1); }
+  50%  { transform: scale(1.08); }
+  100% { transform: scale(1); }
+}
+
+</style>
+</head>
+
+<body>
+<a href="https://sery0022.github.io/bosh/" class="home-btn">🏠 Bosh sahifa</a>
+
+<header>
+  <h1>RJ45 Kabelini Yasash</h1>
+  <p>568B standarti asosida tarmoq kabelini tayyorlash</p>
+</header>
+
+<section class="info">
+  <h2>Kerakli qurilmalar</h2>
+  <ul>
+    <li>UTP kabel (Cat5e yoki Cat6)</li>
+    <li>RJ45 konnektor</li>
+    <li>Krimper (siqish moslamasi)</li>
+    <li>Kabel ochuvchi yoki pichoq</li>
+    <li>Tester (ixtiyoriy, tekshirish uchun)</li>
+  </ul>
+
+</section>
+<!-- Ranglar tartibi (T568B): -->
+ <section class="color-center">
+  <h2>568B Ranglar Ketma-ketligi</h2>
+
+  <div class="color-box">
+    <ol>
+      <li><span class="c orange"></span> Oq-to‘q sariq</li>
+      <li><span class="c orange-full"></span> To‘q sariq</li>
+      <li><span class="c green"></span> Oq-yashil</li>
+      <li><span class="c blue"></span> Ko‘k</li>
+      <li><span class="c blue-light"></span> Oq-ko‘k</li>
+      <li><span class="c green-full"></span> Yashil</li>
+      <li><span class="c brown"></span> Oq-jigarrang</li>
+      <li><span class="c brown-full"></span> Jigarrang</li>
+    </ol>
+  </div>
+</section>
+
+<!-- ViDeo -->
+<section class="video-section">
+  <h2>🎥 RJ45 Kabelini Yasash — Video</h2>
+
+  <video controls>
+  <source src="RJ-45 Crimping Made Easy_ A Comprehensive How-To.mp4" type="video/mp4">
+</video>
+</section>
+
+
+
+<section class="container">
+  <div class="card">
+    <img src="img/objim.jpg" onclick="openModal(this.src)">
+    <div class="content">
+      <h3>1. Asboblarni tayyorlash</h3>
+      <p>Barcha kerakli qurilmalarni oldindan tayyorlab oling.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <img src="img/UTP.jpg" onclick="openModal(this.src)">
+    <div class="content">
+      <h3>2. Kabelni ochish</h3>
+      <p>Kabel tashqi qobig‘ini ehtiyotkorlik bilan oching.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <img src="img/UTP2.jpg" onclick="openModal(this.src)">
+    <div class="content">
+      <h3>3. Ranglarni joylash</h3>
+      <p>568B standartiga mos ravishda simlarni tekislang.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <img src="img/krimp.png" onclick="openModal(this.src)">
+    <div class="content">
+      <h3>4. Krimp qilish</h3>
+      <p>RJ45 konnektorni krimper bilan mahkamlang.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span class="footer-anim">
+    © 2025 | Kompyuter Tarmoqlari Muhiddinov.S
+  </span>
+</footer>
+
+
+<!-- Modal -->
+<div class="modal" id="modal">
+  <span onclick="closeModal()">&times;</span>
+  <img id="modalImg">
+</div>
+
+<script>
+function openModal(src) {
+  document.getElementById("modal").style.display = "block";
+  document.getElementById("modalImg").src = src;
+}
+
+function closeModal() {
+  document.getElementById("modal").style.display = "none";
+}
+</script>
+
+</body>
+</html>
